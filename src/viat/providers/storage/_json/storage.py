@@ -1,18 +1,19 @@
 import json
 import pathlib
-from collections.abc import MutableMapping
+from collections.abc import Callable, MutableMapping
 from typing import override
 
 from viat._vault.resolver import ViatPathResolver
 from viat.exceptions import ViatAttributeStorageError, ViatMalformedStoredDataError
 from viat.protocols import ViatAttributeStorage
+from viat.providers.storage._mapping import MappingAttributeStorage
 from viat.support.json import JsonObjectT, JsonT
 
 from .config import JsonAttributeStorageConfig
-from .storage_mixin import JsonAttributeStorageMixin
+from .connection import JsonAttributeStorageConnection
 
 
-class JsonAttributeStorage(JsonAttributeStorageMixin, ViatAttributeStorage):
+class JsonAttributeStorage(MappingAttributeStorage, ViatAttributeStorage):
     """The JSON file storage class.
 
     Args:
@@ -33,6 +34,15 @@ class JsonAttributeStorage(JsonAttributeStorageMixin, ViatAttributeStorage):
     ) -> None:
         self.config = config
         self.resolver = resolver
+
+    @override
+    def _connection_factory(
+        self,
+        payload: MutableMapping[str, JsonT],
+        resolver: ViatPathResolver | None = None,
+        validator: Callable[[JsonT], None] | None = None,
+    ) -> JsonAttributeStorageConnection:
+        return JsonAttributeStorageConnection(payload, resolver, validator)
 
     @override
     def _get_json_schema_path(self) -> pathlib.Path | None:

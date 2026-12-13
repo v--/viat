@@ -16,8 +16,8 @@ def click_runner() -> CliRunner:
 
 
 @pytest.fixture
-def vault_with_readme(temp_directory: pathlib.Path) -> ViatVault:
-    resolver = ViatPathResolver(temp_directory)
+def vault_with_readme(tmp_path_safe: pathlib.Path) -> ViatVault:
+    resolver = ViatPathResolver(tmp_path_safe)
     resolver.get_viat().mkdir()
 
     config_path = resolver.get_config('toml')
@@ -29,28 +29,28 @@ def vault_with_readme(temp_directory: pathlib.Path) -> ViatVault:
         ),
     )
 
-    temp_directory.joinpath('README.md').write_text('# Readme\n')
-    return ViatVault(temp_directory)
+    tmp_path_safe.joinpath('README.md').write_text('# Readme\n')
+    return ViatVault(tmp_path_safe)
 
 
 class TestInit:
-    def test_valid(self, temp_directory: pathlib.Path, click_runner: CliRunner) -> None:
-        with contextlib.chdir(temp_directory):
+    def test_valid(self, tmp_path_safe: pathlib.Path, click_runner: CliRunner) -> None:
+        with contextlib.chdir(tmp_path_safe):
             result = click_runner.invoke(viat, ['init'])
             assert result.stdout == ''
             assert result.stderr == ''
 
-    def test_bad_permissions(self, temp_directory: pathlib.Path, click_runner: CliRunner) -> None:
-        with contextlib.chdir(temp_directory):
-            temp_directory.chmod(0o000)
+    def test_bad_permissions(self, tmp_path_safe: pathlib.Path, click_runner: CliRunner) -> None:
+        with contextlib.chdir(tmp_path_safe):
+            tmp_path_safe.chmod(0o000)
             result = click_runner.invoke(viat, ['init'])
             assert result.stdout == ''
             assert result.stderr == 'Error: No permissions to initialize vault here.\n'
 
-    def test_existing(self, temp_directory: pathlib.Path, click_runner: CliRunner) -> None:
-        ViatVault.initialize(temp_directory)
+    def test_existing(self, tmp_path_safe: pathlib.Path, click_runner: CliRunner) -> None:
+        ViatVault.initialize(tmp_path_safe)
 
-        with contextlib.chdir(temp_directory):
+        with contextlib.chdir(tmp_path_safe):
             result = click_runner.invoke(viat, ['init'])
             assert result.stdout == ''
             assert result.stderr == 'Error: A vault has already been set up here.\n'
@@ -77,10 +77,10 @@ class TestGet:
             assert result.stdout == 'value\n'
             assert result.stderr == ''
 
-    def test_untracked_file(self, temp_directory: pathlib.Path, click_runner: CliRunner) -> None:
-        ViatVault.initialize(temp_directory)
+    def test_untracked_file(self, tmp_path_safe: pathlib.Path, click_runner: CliRunner) -> None:
+        ViatVault.initialize(tmp_path_safe)
 
-        resolver = ViatPathResolver(temp_directory)
+        resolver = ViatPathResolver(tmp_path_safe)
         config_path = resolver.get_config('toml')
         config_path.write_text(
             dedent("""\
@@ -92,7 +92,7 @@ class TestGet:
 
         resolver.get_root().joinpath('README.md').touch()
 
-        vault_with_readme = ViatVault(temp_directory)
+        vault_with_readme = ViatVault(tmp_path_safe)
 
         with vault_with_readme.storage as conn, conn.get_mutator('README.md') as mut:
             mut['key'] = 'value'
@@ -231,8 +231,8 @@ class TestTracked:
             assert result.stdout == '["README.md"]\n'
             assert result.stderr == ''
 
-    def test_no_data(self, temp_directory: pathlib.Path, click_runner: CliRunner) -> None:
-        resolver = ViatPathResolver(temp_directory)
+    def test_no_data(self, tmp_path_safe: pathlib.Path, click_runner: CliRunner) -> None:
+        resolver = ViatPathResolver(tmp_path_safe)
         resolver.get_viat().mkdir()
 
         config_path = resolver.get_config('toml')
@@ -244,15 +244,15 @@ class TestTracked:
             ),
         )
 
-        temp_directory.joinpath('README.md').write_text('# Readme\n')
-        temp_directory.joinpath('CHANGELOG.md').touch()
+        tmp_path_safe.joinpath('README.md').write_text('# Readme\n')
+        tmp_path_safe.joinpath('CHANGELOG.md').touch()
 
-        vault = ViatVault(temp_directory)
+        vault = ViatVault(tmp_path_safe)
 
         with vault.storage as conn, conn.get_mutator('CHANGELOG.md') as mut:
             mut['key'] = 'value'
 
-        with contextlib.chdir(temp_directory):
+        with contextlib.chdir(tmp_path_safe):
             result = click_runner.invoke(viat, ['tracked', '--no-data'])
             assert result.stdout == 'README.md\n'
             assert result.stderr == ''

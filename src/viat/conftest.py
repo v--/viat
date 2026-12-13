@@ -7,7 +7,9 @@ import pytest
 
 
 @pytest.fixture
-def temp_directory() -> Iterable[pathlib.Path]:
+# We avoid pytest's tmp_path due to its permission management and recursive removal warnings.
+# Native support for limited permissions can be tracked in https://github.com/pytest-dev/pytest/issues/7821
+def tmp_path_safe() -> Iterable[pathlib.Path]:
     tmpdir = pathlib.Path(tempfile.mkdtemp(prefix='viat_test_'))
 
     try:

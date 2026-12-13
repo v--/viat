@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+* Migrate back to TOMLKit because it preserves formatting
 * Declare (experimental) Python 3.16 support.
 * Replace `pygit2` with `dulwich`.
 

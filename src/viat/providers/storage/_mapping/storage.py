@@ -1,6 +1,6 @@
 import json
 import pathlib
-from collections.abc import MutableMapping
+from collections.abc import Callable, MutableMapping
 from types import TracebackType
 from typing import override
 
@@ -9,12 +9,13 @@ import fastjsonschema
 from viat._vault.resolver import ViatPathResolver
 from viat.exceptions import ViatAttributeStorageError
 from viat.protocols import ViatAttributeStorage
-from viat.providers.storage._json.connection import JsonAttributeStorageConnection
 from viat.support.json import JsonObjectT, JsonT
 
+from .connection import MappingAttributeStorageConnection
 
-class JsonAttributeStorageMixin(ViatAttributeStorage):
-    _active_conn: JsonAttributeStorageConnection | None = None
+
+class MappingAttributeStorage(ViatAttributeStorage):
+    _active_conn: MappingAttributeStorageConnection | None = None
     resolver: ViatPathResolver | None
 
     def _get_json_schema_path(self) -> pathlib.Path | None:
@@ -26,8 +27,16 @@ class JsonAttributeStorageMixin(ViatAttributeStorage):
     def _dump_storage_data(self, data: JsonObjectT) -> None:
         raise NotImplementedError
 
+    def _connection_factory(
+        self,
+        payload: MutableMapping[str, JsonT],
+        resolver: ViatPathResolver | None = None,
+        validator: Callable[[JsonT], None] | None = None,
+    ) -> MappingAttributeStorageConnection:
+        raise NotImplementedError
+
     @override
-    def __enter__(self) -> JsonAttributeStorageConnection:
+    def __enter__(self) -> MappingAttributeStorageConnection:
         if self._active_conn:
             raise ViatAttributeStorageError('This storage already has an active connection')
 
@@ -47,7 +56,7 @@ class JsonAttributeStorageMixin(ViatAttributeStorage):
         else:
             validator = None
 
-        self._active_conn = JsonAttributeStorageConnection(storage_payload, self.resolver, validator)
+        self._active_conn = self._connection_factory(storage_payload, self.resolver, validator)
         return self._active_conn
 
     @override

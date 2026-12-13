@@ -1,20 +1,20 @@
 import pathlib
-import tomllib
-from collections.abc import MutableMapping
+from collections.abc import Callable, MutableMapping
 from typing import override
 
-import tomli_w
+import tomlkit
 
-from viat import ViatAttributeStorage
 from viat._vault.resolver import ViatPathResolver
 from viat.exceptions import ViatAttributeStorageError, ViatMalformedStoredDataError
-from viat.providers.storage._json.storage_mixin import JsonAttributeStorageMixin
+from viat.protocols import ViatAttributeStorage
+from viat.providers.storage._mapping import MappingAttributeStorage
 from viat.support.json import JsonObjectT, JsonT
 
 from .config import TomlAttributeStorageConfig
+from .connection import TomlAttributeStorageConnection
 
 
-class TomlAttributeStorage(JsonAttributeStorageMixin, ViatAttributeStorage):
+class TomlAttributeStorage(MappingAttributeStorage, ViatAttributeStorage):
     """The TOML file storage class.
 
     Args:
@@ -37,26 +37,35 @@ class TomlAttributeStorage(JsonAttributeStorageMixin, ViatAttributeStorage):
         self.resolver = resolver
 
     @override
+    def _connection_factory(
+        self,
+        payload: MutableMapping[str, JsonT],
+        resolver: ViatPathResolver | None = None,
+        validator: Callable[[JsonT], None] | None = None,
+    ) -> TomlAttributeStorageConnection:
+        return TomlAttributeStorageConnection(payload, resolver, validator)
+
+    @override
     def _get_json_schema_path(self) -> pathlib.Path | None:
         return self.config.json_schema_path
 
     @override
     def _load_storage_data(self) -> MutableMapping[str, JsonT]:
         try:
-            with self.config.storage_path.open('rb') as file:
-                return tomllib.load(file)
+            with self.config.storage_path.open(encoding='utf-8') as file:
+                return tomlkit.load(file)
         except FileNotFoundError:
             return {}
         except OSError as err:
             raise ViatAttributeStorageError('Could not read the storage file') from err
-        except tomllib.TOMLDecodeError as err:
+        except tomlkit.exceptions.ParseError as err:
             raise ViatMalformedStoredDataError(self.config.storage_path) from err
 
     @override
     def _dump_storage_data(self, data: JsonObjectT) -> None:
         try:
-            toml_string = tomli_w.dumps(data)
-        except (ValueError, TypeError) as err:
+            toml_string = tomlkit.dumps(data)
+        except tomlkit.exceptions.ConvertError as err:
             raise ViatAttributeStorageError('Could not serialize the stored attribute contents') from err
         finally:
             self._active_conn = None

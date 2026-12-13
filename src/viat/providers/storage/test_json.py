@@ -10,8 +10,8 @@ from .json import JsonAttributeStorage, JsonAttributeStorageConfig
 
 
 class TestJsonStorage:
-    def test_basic_mutation(self, temp_directory: pathlib.Path) -> None:
-        storage_path = temp_directory.joinpath('storage.json')
+    def test_basic_mutation(self, tmp_path_safe: pathlib.Path) -> None:
+        storage_path = tmp_path_safe.joinpath('storage.json')
         storage = JsonAttributeStorage(JsonAttributeStorageConfig(storage_path))
 
         with storage as conn, conn.get_mutator('table') as mut:
@@ -20,13 +20,13 @@ class TestJsonStorage:
         expected_contents = json.dumps({'table': {'key': 'value'}})
         assert storage_path.read_text() == expected_contents
 
-    def test_failed_validation_for_stored_data(self, temp_directory: pathlib.Path) -> None:
-        storage_path = temp_directory.joinpath('storage.json')
+    def test_failed_validation_for_stored_data(self, tmp_path_safe: pathlib.Path) -> None:
+        storage_path = tmp_path_safe.joinpath('storage.json')
         initial_contents = json.dumps({'table': {'key': 'value'}})
 
         storage_path.write_text(initial_contents)
 
-        schema_path = temp_directory.joinpath('schema.json')
+        schema_path = tmp_path_safe.joinpath('schema.json')
         schema = dedent("""\
             {
                 "type": "object",
@@ -46,13 +46,13 @@ class TestJsonStorage:
             with storage as _conn:
                 ...
 
-    def test_update_failing_validation(self, temp_directory: pathlib.Path) -> None:
-        storage_path = temp_directory.joinpath('storage.json')
+    def test_update_failing_validation(self, tmp_path_safe: pathlib.Path) -> None:
+        storage_path = tmp_path_safe.joinpath('storage.json')
         initial_contents = json.dumps({'table': {'key': 'value'}})
 
         storage_path.write_text(initial_contents)
 
-        schema_path = temp_directory.joinpath('schema.json')
+        schema_path = tmp_path_safe.joinpath('schema.json')
         schema = dedent("""\
             {
                 "type": "object",

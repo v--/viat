@@ -88,6 +88,29 @@ class ViatValidationError(ValidationExceptionMixin, ViatAttributeStorageError):
         return f'Validation error for {self.get_path()}'
 
 
+class ViatTypeError(ValidationExceptionMixin, ViatAttributeStorageError, TypeError):
+    """Error class for data type errors.
+
+    Args:
+        path: Path for which the schema is not valid.
+        message: Details of the error.
+    """
+
+    def __init__(self, path: pathlib.Path, message: str) -> None:
+        super().__init__(path, message)
+
+    def get_path(self) -> pathlib.Path:
+        """Get the path used to initialize the error."""
+        return self.args[0]
+
+    def get_message(self) -> pathlib.Path:
+        """Get the error details."""
+        return self.args[1]
+
+    def __str__(self) -> str:
+        return f'Type error for {self.get_path()}: {self.get_message()}'
+
+
 class ViatMissingAttributeError(ViatAttributeStorageError, KeyError):
     """Error class for missing attributes.
 

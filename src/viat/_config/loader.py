@@ -1,7 +1,8 @@
 import json
 import pathlib
-import tomllib
 from typing import overload
+
+import tomlkit
 
 from viat.exceptions import ViatConfigError
 from viat.support.json import JsonObject, JsonObjectT, JsonT
@@ -13,13 +14,13 @@ class ConfigLoader:
     @staticmethod
     def try_load_toml_file(file_path: pathlib.Path) -> 'ConfigLoader | None':
         try:
-            with file_path.open('rb') as file:
-                contents = tomllib.load(file)
+            with file_path.open(encoding='utf-8') as file:
+                contents = tomlkit.load(file)
         except FileNotFoundError:
             return None
         except OSError as err:
             raise ViatConfigError('Could not read config file') from err
-        except tomllib.TOMLDecodeError as err:
+        except tomlkit.exceptions.ParseError as err:
             raise ViatConfigError('Invalid TOML config file') from err
 
         return ConfigLoader(contents)
