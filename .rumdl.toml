@@ -1,0 +1,7 @@
+[global]
+# TODO: Use ignore-patterns with existing-relative-links once that is released
+disable = ["line-length", "existing-relative-links"]
+include = [
+   "docs/*.md",
+   "README.md"
+]
