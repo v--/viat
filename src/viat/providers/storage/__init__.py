@@ -7,6 +7,12 @@ from .json import (
     JsonAttributeStorageConfig,
     JsonAttributeStorageConnection,
 )
+from .mapping import (
+    MappingAttributeMutator,
+    MappingAttributeReader,
+    MappingAttributeStorage,
+    MappingAttributeStorageConnection,
+)
 from .toml import (
     TomlAttributeMutator,
     TomlAttributeReader,
@@ -22,6 +28,10 @@ __all__ = [
     'JsonAttributeStorage',
     'JsonAttributeStorageConfig',
     'JsonAttributeStorageConnection',
+    'MappingAttributeMutator',
+    'MappingAttributeReader',
+    'MappingAttributeStorage',
+    'MappingAttributeStorageConnection',
     'TomlAttributeMutator',
     'TomlAttributeReader',
     'TomlAttributeStorage',

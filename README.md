@@ -23,7 +23,7 @@ puts the following into `storage.toml`:
 attr = "value"
 ```
 
-Determining which files are tracked by Viat is done via [tracker providers](https://viat.readthedocs.io/en/stable/api/providers/tracker/), while storing the attributes is done via [storage providers](https://viat.readthedocs.io/en/stable/api/providers/storage/). Both protocols are very general and new providers can easily be added.
+Determining which files are tracked by Viat is done via [tracker providers](https://viat.readthedocs.io/en/stable/reference/viat/providers/tracker/), while storing the attributes is done via [storage providers](https://viat.readthedocs.io/en/stable/reference/viat/providers/storage/). Both protocols are very general and new providers can easily be added.
 
 ## Table of contents
 

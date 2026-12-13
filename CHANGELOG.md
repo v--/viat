@@ -5,11 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 0.10.8 - 2026-12-13
 
-* Migrate back to TOMLKit because it preserves formatting
+### Changes
+
+* Migrate back to TOMLKit because it preserves formatting.
+
+  We have previously migrated away from TOMLKit because of performance,
+  but have since then implemented the `shell-export` command, which mitigates
+  most of the performance penalties.
+
 * Declare (experimental) Python 3.16 support.
+
 * Replace `pygit2` with `dulwich`.
+
+* Export `locate_existing_vault_root`
 
 ## 0.10.7 - 2026-07-06
 

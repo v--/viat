@@ -7,7 +7,7 @@ from viat.support.json import JsonT
 
 
 class MappingAttributeReader(ViatAttributeReader, Mapping[str, JsonT]):
-    """A storage reader for JSON objects.
+    """A generic storage reader.
 
     Args:
         path: The path to which the table corresponds.

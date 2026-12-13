@@ -21,7 +21,7 @@ from .reader import MappingAttributeReader
 
 
 class MappingAttributeStorageConnection(ViatAttributeStorageConnection):
-    """A connection class for the JSON and TOML storages.
+    """A generic connection class for file-based storages.
 
     Args:
         payload: The initial state of the storage.

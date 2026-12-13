@@ -7,7 +7,7 @@ from viat.support.json import JsonT
 
 
 class MappingAttributeMutator(ViatAttributeMutator, MutableMapping[str, JsonT]):
-    """A storage mutator for JSON objects.
+    """A generic storage mutator.
 
     Args:
         path: The path to which the table corresponds.

@@ -1,6 +1,6 @@
 # Configuration
 
-The following are the default options that roughly correspond to an empty `config.toml` file (see the [tracker API reference](./api/providers/tracker/) and [storage API reference](./api/providers/storage/) for greater detail):
+The following are the default options that roughly correspond to an empty `config.toml` file (see the [tracker API reference](./reference/viat/providers/tracker/) and [storage API reference](./reference/viat/providers/storage/) for greater detail):
 
 ```toml
 [tracker]

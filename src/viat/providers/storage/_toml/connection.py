@@ -10,6 +10,8 @@ from .reader import TomlAttributeReader
 
 
 class TomlAttributeStorageConnection(MappingAttributeStorageConnection):
+    """A connection class for the TOML storage."""
+
     @override
     def _reader_factory(self, path: pathlib.Path, json_object: JsonObjectT) -> TomlAttributeReader:
         return TomlAttributeReader(path, json_object)

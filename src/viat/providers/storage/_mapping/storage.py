@@ -15,6 +15,7 @@ from .connection import MappingAttributeStorageConnection
 
 
 class MappingAttributeStorage(ViatAttributeStorage):
+    """A generic file storage class."""
     _active_conn: MappingAttributeStorageConnection | None = None
     resolver: ViatPathResolver | None
 

@@ -14,6 +14,6 @@ An alternative is to use [`uv`](https://docs.astral.sh/uv/):
 uv tool install viat
 ```
 
-The [git tracker](./api/providers/tracker/#viat.providers.tracker.GitFileTracker) requires the `git` extra.
+The [git tracker](./reference/viat/providers/tracker/#viat.providers.tracker.GitFileTracker) requires the `git` extra.
 
 For installation from source, see the [repository README](https://github.com/v--/viat#installation).

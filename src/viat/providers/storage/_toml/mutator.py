@@ -4,6 +4,8 @@ from viat.support.json import JsonT
 
 
 class TomlAttributeMutator(MappingAttributeMutator):
+    """A storage reader for TOML objects."""
+
     def __setitem__(self, key: str, value: JsonT) -> None:
         if value is None:
             raise ViatTypeError(self.path, 'The TOML storage does not support null values')

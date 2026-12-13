@@ -10,6 +10,8 @@ from .reader import JsonAttributeReader
 
 
 class JsonAttributeStorageConnection(MappingAttributeStorageConnection):
+    """A connection class for the JSON storage."""
+
     @override
     def _reader_factory(self, path: pathlib.Path, json_object: JsonObjectT) -> JsonAttributeReader:
         return JsonAttributeReader(path, json_object)
