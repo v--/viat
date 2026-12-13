@@ -19,7 +19,6 @@ class ViatException(Exception):
         return f'{self}.'
 
 
-# ruff: ignore[error-suffix-on-exception-name]
 class ValidationExceptionMixin(Exception):
     """Mixin for exceptions related to validation."""
     __cause__: BaseException | None

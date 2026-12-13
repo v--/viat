@@ -18,7 +18,7 @@ def with_cli_exception_handler() -> Generator[None]:
         raise click.ClickException(err.get_human_readable_string()) from err
 
 
-# ruff: ignore[unused-function-argument]
+# ruff: ignore[unused-function-parameter]
 def cli_warning_handler(warning: ViatWarning, stacklevel: int) -> bool:
     click.echo('Warning: ' + warning.get_human_readable_string(), err=True)
     return True

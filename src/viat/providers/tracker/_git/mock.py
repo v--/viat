@@ -12,6 +12,6 @@ class GitFileTracker(ViatFileTracker):
         viat.exceptions.ViatIntegrityError: Always
     """
 
-    # ruff: ignore[unused-method-argument]
+    # ruff: ignore[unused-method-parameter]
     def __init__(self, config: GitFileTrackerConfig, resolver: ViatPathResolver) -> None:
         raise ViatIntegrityError('dulwich is required for the git file tracker')

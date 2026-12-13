@@ -28,7 +28,7 @@ class ViatFileTracker(Protocol):
         """
 
     def validate_tracked(self, path: pathlib.Path) -> None:
-        # ruff: ignore[missing-blank-line-after-summary]
+        # ruff: ignore[incorrect-blank-line-after-docstring-summary]
         """Validate that a file is being tracked and emit and otherwise emit
         [`ViatUntrackedFileWarning`](viat.exceptions.ViatUntrackedFileWarning).
 
