@@ -31,12 +31,12 @@ dependencies = [
   "click (>=8.3)",
   "fastjsonschema (>=2.21)",
   "tomli-w (>=1.2)",
-  "wcmatch (>=10)",
+  "wcmatch (>=11.2)",
 ]
 
 [project.optional-dependencies]
 git = [
-  "dulwich (>=1.2)",
+  "dulwich (>=1.2.9)",
 ]
 
 [project.urls]
@@ -56,7 +56,7 @@ lint = [
 
 typing = [
   { include-group = "test" },
-  "mypy (>=2)",
+  "mypy (>=2.4)",
 ]
 
 test = [
@@ -77,7 +77,7 @@ docs = [
 
 dev = [
   "poethepoet (>=0.45)",
-  "tox (>=4.50)",
+  "tox (>=4.68.3)",
   "tox-uv (>=1.37.7)",
   { include-group = "lint" },
   { include-group = "typing" },
