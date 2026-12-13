@@ -125,6 +125,8 @@ rating = 4
 publisher = "Annalen der Naturphilosophie"
 ```
 
+Note that we can add comments in the TOML file because we use [TOMLKit](https://pypi.org/project/tomlkit/), which preserves formatting.
+
 It makes sense to utilize JSON schemas. Let us add the following to `.viat/schema.json`:
 
 ```json
