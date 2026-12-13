@@ -14,4 +14,4 @@ class GitFileTracker(ViatFileTracker):
 
     # ruff: ignore[unused-method-argument]
     def __init__(self, config: GitFileTrackerConfig, resolver: ViatPathResolver) -> None:
-        raise ViatIntegrityError('pygit2 is required for the git file tracker')
+        raise ViatIntegrityError('dulwich is required for the git file tracker')

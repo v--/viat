@@ -2,9 +2,11 @@
 
 import pathlib
 from collections.abc import Iterable
-from typing import override
+from typing import TYPE_CHECKING, override
 
-import pygit2
+import dulwich.objects
+import dulwich.porcelain
+import dulwich.repo
 
 from viat._vault.config import ViatVaultStaticConfig
 from viat._vault.resolver import ViatPathResolver
@@ -33,7 +35,7 @@ class GitFileTracker(TrackerBaseMixin, ViatFileTracker):
     static_config: ViatVaultStaticConfig
     """The vault's static configuration."""
 
-    _repo: pygit2.Repository
+    _repo: dulwich.repo.Repo
 
     def __init__(
         self,
@@ -42,44 +44,50 @@ class GitFileTracker(TrackerBaseMixin, ViatFileTracker):
         static_config: ViatVaultStaticConfig | None = None,
     ) -> None:
         try:
-            self._repo = pygit2.Repository(config.repo_root.as_posix())
-        except pygit2.GitError as err:
+            self._repo = dulwich.repo.Repo(config.repo_root.as_posix())
+        except Exception as err:
             raise ViatFileTrackerError('The tracker root is not a git repository') from err
 
         self.config = config
         self.resolver = resolver
         self.static_config = static_config or ViatVaultStaticConfig()
 
-    def _recurse_into_tree(self, tree: pygit2.Tree, base_path: pathlib.Path) -> Iterable[pathlib.Path]:
-        for obj in tree:
-            match obj:
-                case pygit2.Blob():
-                    if obj.name:
-                        yield base_path / obj.name
+    def _recurse_into_tree(self, tree: dulwich.objects.Tree, base_path: pathlib.Path) -> Iterable[pathlib.Path]:
+        for tree_entry in tree.iteritems():
+            obj = self._repo[tree_entry.sha]
+            entry_path = tree_entry.path.decode('utf-8')
 
-                case pygit2.Tree():
-                    if obj.name:
-                        yield from self._recurse_into_tree(obj, base_path / obj.name)
+            match obj:
+                case dulwich.objects.Blob():
+                    yield base_path / entry_path
+
+                case dulwich.objects.Tree():
+                    yield from self._recurse_into_tree(obj, base_path / entry_path)
 
     @override
     def iter_paths(self) -> Iterable[pathlib.Path]:
         try:
-            ref = self._repo.revparse_single(self.config.revision)
+            ref = self._repo[self.config.revision.encode('utf-8')]
         except KeyError:
             raise ViatFileTrackerError('No git HEAD pointer') from None
 
-        if not isinstance(ref, pygit2.Commit):
+        if not isinstance(ref, dulwich.objects.Commit):
             raise ViatFileTrackerError('git HEAD does not point to a commit')
 
-        yield from self._recurse_into_tree(ref.tree, self.config.repo_root)
+        tree = self._repo[ref.tree]
+
+        if TYPE_CHECKING:
+            assert isinstance(tree, dulwich.objects.Tree)
+
+        yield from self._recurse_into_tree(tree, self.config.repo_root)
 
     @override
     def is_tracked(self, path: pathlib.Path | str) -> bool:
         rel_path = self._resolve_path(path)
 
         try:
-            self._repo.blame(rel_path.as_posix())
-        except (KeyError, ValueError):
+            obj = dulwich.porcelain.get_object_by_path(self._repo, rel_path.as_posix())
+            # Only mark files as tracked
+            return isinstance(obj, dulwich.objects.Blob)
+        except KeyError:
             return False
-
-        return True

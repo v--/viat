@@ -1,7 +1,6 @@
 import pathlib
-from collections.abc import Sequence
 
-import pygit2
+import dulwich.porcelain
 import pytest
 
 from viat.exceptions import ViatFileTrackerError
@@ -9,25 +8,17 @@ from viat.exceptions import ViatFileTrackerError
 from .git import GitFileTracker, GitFileTrackerConfig
 
 
-def git_commit(repo: pygit2.Repository, message: str, parents: Sequence[pygit2.Oid] = []) -> pygit2.Oid:
-    ref = repo.index.write_tree()
-    author = pygit2.Signature('Test Author', 'author@test.test')
-    committer = pygit2.Signature('Test committer', 'committer@test.test')
-
-    return repo.create_commit('HEAD', author, committer, message, ref, parents)
-
-
 class TestGitFileTrackerIterPaths:
     def test_empty_repository_without_commit(self, temp_directory: pathlib.Path) -> None:
-        pygit2.init_repository(temp_directory)
+        dulwich.porcelain.init(temp_directory)
         tracker = GitFileTracker(GitFileTrackerConfig(temp_directory))
 
         with pytest.raises(ViatFileTrackerError):
             set(tracker.iter_paths())
 
     def test_empty_commit(self, temp_directory: pathlib.Path) -> None:
-        repo = pygit2.init_repository(temp_directory)
-        git_commit(repo, 'test')
+        repo = dulwich.porcelain.init(temp_directory)
+        dulwich.porcelain.commit(repo, 'test', sign=False)
 
         tracker = GitFileTracker(GitFileTrackerConfig(temp_directory))
         assert set(tracker.iter_paths()) == set()
@@ -37,9 +28,9 @@ class TestGitFileTrackerIterPaths:
         temp_directory.joinpath('src', 'proj').mkdir(parents=True)
         temp_directory.joinpath('src', 'proj', '__init__.py').touch()
 
-        repo = pygit2.init_repository(temp_directory)
-        repo.index.add_all()
-        git_commit(repo, 'test')
+        repo = dulwich.porcelain.init(temp_directory)
+        dulwich.porcelain.add(repo)
+        dulwich.porcelain.commit(repo, 'test', sign=False)
 
         tracker = GitFileTracker(GitFileTrackerConfig(temp_directory))
         assert set(tracker.iter_paths()) == {
@@ -52,9 +43,9 @@ class TestGitFileTrackerIsTracked:
     def test_normal_commit(self, temp_directory: pathlib.Path) -> None:
         temp_directory.joinpath('README.md').touch()
 
-        repo = pygit2.init_repository(temp_directory)
-        repo.index.add_all()
-        git_commit(repo, 'test')
+        repo = dulwich.porcelain.init(temp_directory)
+        dulwich.porcelain.add(repo)
+        dulwich.porcelain.commit(repo, 'test', sign=False)
 
         temp_directory.joinpath('CHANGELOG.md').touch()
 
@@ -66,25 +57,26 @@ class TestGitFileTrackerIsTracked:
         temp_directory.joinpath('nested').mkdir()
         temp_directory.joinpath('nested', 'README.md').touch()
 
-        repo = pygit2.init_repository(temp_directory)
-        repo.index.add_all()
-        git_commit(repo, 'test')
+        repo = dulwich.porcelain.init(temp_directory)
+        dulwich.porcelain.add(repo)
+        dulwich.porcelain.commit(repo, 'test', sign=False)
 
         tracker = GitFileTracker(GitFileTrackerConfig(temp_directory))
         assert not tracker.is_tracked('nested')
+        assert tracker.is_tracked('nested/README.md')
 
     def test_revision_pointer_to_old_commit(self, temp_directory: pathlib.Path) -> None:
         temp_directory.joinpath('README.md').touch()
         temp_directory.joinpath('src', 'proj').mkdir(parents=True)
         temp_directory.joinpath('src', 'proj', '__init__.py').touch()
 
-        repo = pygit2.init_repository(temp_directory)
-        repo.index.add_all()
-        first_commit = git_commit(repo, 'first')
+        repo = dulwich.porcelain.init(temp_directory)
+        dulwich.porcelain.add(repo)
+        first_commit = dulwich.porcelain.commit(repo, 'first', sign=False)
 
         temp_directory.joinpath('README.md').unlink()
-        repo.index.add_all()
-        git_commit(repo, 'second', parents=[first_commit])
+        dulwich.porcelain.add(repo)
+        dulwich.porcelain.commit(repo, 'second', sign=False)
 
         tracker = GitFileTracker(GitFileTrackerConfig(temp_directory, revision=str(first_commit)))
         assert not tracker.is_tracked('README.md')

@@ -36,7 +36,7 @@ dependencies = [
 
 [project.optional-dependencies]
 git = [
-  "pygit2 (>=1.19)",
+  "dulwich (>=1.2)",
 ]
 
 [project.urls]
