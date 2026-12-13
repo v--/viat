@@ -12,13 +12,11 @@ jobs:
     runs-on: ubuntu-26.04
 
     steps:
-    - name: Check out code
+    - name: Check out the code
       uses: actions/checkout@v7.0.1
 
     - name: Setup uv
       uses: astral-sh/setup-uv@v10.4.2
-      with:
-        python-version: 3.15
 
     - name: Install Python lint and typing dependencies
       run: uv sync --frozen --group lint --group typing --no-default-groups
