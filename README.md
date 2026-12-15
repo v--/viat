@@ -8,7 +8,7 @@
 
 A tool for managing **vi**rtual file **at**tributes.
 
-The essence of the tool is that the attributes are stored in plain text formats that can be edited and committed to version control. The main unit of operation is a vault, which is determined by `.viat` subdirectory. In the simplest case, this subdirectory contains `config.toml`, `storage.toml` and possibly `schema.json`. The source repository contains [several examples](https://github.com/v--/viat/blob/master/examples) of how this project can be useful.
+The essence is that Viat stores attributes in plain text formats that can be edited and managed by version control. The main unit of operation is a vault, which is determined by `.viat` subdirectory. In the simplest case, this subdirectory contains `config.toml`, `storage.toml` and possibly `schema.json`. The source repository contains [several examples](https://github.com/v--/viat/blob/master/examples) of how this project can be useful.
 
 In short, in an empty vault, the command
 
@@ -69,7 +69,7 @@ $ viat set tractatus.pdf rating 4
 {"author": "Ludwig Wittgenstein", "year": 1921, "rating": 4}
 ```
 
-The above worked because "true" is a valid JSON value; if we were to set a string instead, we would have to escape it in quotes, which is inconvenient. Instead, we can treat the value as a string by passing the `--raw` flag:
+The above worked because `4` is a valid JSON value; if we were to set a string instead, we would have to escape it in quotes, which is inconvenient. Instead, we can treat a value as a string by passing the `--raw` flag:
 
 ```console
 $ viat set --raw tractatus.pdf publisher 'Annalen der Naturphilosophie'
@@ -150,7 +150,7 @@ If we manually change the year to "string", we will get a warning when loading t
 ```console
 $ viat get tractatus.pdf year
 Warning: Validation error in stored data for 'tractatus.pdf': data.year must be number.
-4
+"string"
 ```
 
 #### (Re)moving files
@@ -261,7 +261,7 @@ When managing lots of files, there comes a point when metadata needs to be attac
 
 Perhaps I am missing some other approaches, but at this point it should be clear that there is no established convenient way to manage file metadata. A long time ago I wrote a small script that tracked "virtual" attributes across a directory by putting them into a single JSON file. At some point I decided to refine the script, and so Viat was born.
 
-In the meantime, a somewhat similar [ufa](https://github.com/henriquetft/ufa) ("user file attributes") tool appeared. It is still quite different:
+In the meantime, a somewhat similar [ufa](https://github.com/henriquetft/ufa) ("user file attributes") tool appeared. There are some notable differences:
 
 * ufa does not expose a programmatic API.
 * ufa is meant to be better integrated into the ambient system, supporting FUSE and a Nautilus extension.
