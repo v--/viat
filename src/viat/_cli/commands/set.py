@@ -4,10 +4,11 @@ from typing import TYPE_CHECKING
 
 import click
 
-from viat._cli.group import viat
 from viat._cli.output import print_json_value
 from viat.exceptions import ViatCliError
 from viat.vault import autoload_vault
+
+from .group import viat
 
 
 if TYPE_CHECKING:

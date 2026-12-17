@@ -1,8 +1,9 @@
 import click
 
-from viat._cli.group import viat
 from viat._cli.output import print_paths
 from viat.vault import autoload_vault
+
+from .group import viat
 
 
 @viat.command()

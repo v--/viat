@@ -1,5 +1,4 @@
-from . import commands
-from .group import viat
+from .commands import viat
 
 
 __all__ = ['viat']

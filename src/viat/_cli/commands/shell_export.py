@@ -4,9 +4,10 @@ import shlex
 
 import click
 
-from viat._cli.group import viat
 from viat.exceptions import ViatCliError
 from viat.vault import autoload_vault
+
+from .group import viat
 
 
 def is_valid_variable_name(name: str) -> bool:

@@ -1,10 +1,9 @@
 import click
 
+from viat._cli.output import cli_warning_handler, with_cli_exception_handler
 from viat._cli.state import ViatCliSharedState
 from viat.exceptions import with_warning_handler
 from viat.vault import ViatVaultStaticConfig
-
-from .output import cli_warning_handler, with_cli_exception_handler
 
 
 @click.group(epilog='See viat(1) for more details.')

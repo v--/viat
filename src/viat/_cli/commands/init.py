@@ -2,8 +2,9 @@ import pathlib
 
 import click
 
-from viat._cli.group import viat
 from viat.vault import ViatVault, resolve_enforced_vault_path
+
+from .group import viat
 
 
 @viat.command()

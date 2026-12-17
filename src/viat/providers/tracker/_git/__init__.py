@@ -12,3 +12,6 @@ if not TYPE_CHECKING:
         from .mock import GitFileTracker
 else:
     from .real import GitFileTracker
+
+
+__all__ = ['GitFileTracker', 'GitFileTrackerConfig']

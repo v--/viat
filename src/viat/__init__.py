@@ -39,4 +39,5 @@ __all__ = [
     'ViatVaultStaticConfig',
     'ViatWarning',
     'autoload_vault',
+    'locate_existing_vault_root',
 ]
