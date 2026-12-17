@@ -1,3 +1,11 @@
+__lazy_modules__ = [
+    'collections.abc',
+    'viat._vault.resolver',
+    'viat._vault.config',
+    'viat._config.loader',
+    'viat.protocols',
+]
+
 from collections.abc import Sequence
 from typing import cast
 

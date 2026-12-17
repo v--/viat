@@ -3,7 +3,6 @@
 from .git import GitFileTracker, GitFileTrackerConfig
 from .glob import GlobFileTracker, GlobFileTrackerConfig, validate_wcmatch_flags
 
-
 __all__ = [
     'GitFileTracker',
     'GitFileTrackerConfig',

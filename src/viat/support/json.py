@@ -27,7 +27,6 @@ We hope that, at some point, Python's type ecosystem is flexible enough to suppo
 import abc
 from collections.abc import Mapping, Sequence
 
-
 type AtomicJsonT = bool | float | str | None
 """Type union of atomic JSON types."""
 

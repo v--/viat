@@ -1,3 +1,10 @@
+__lazy_modules__ = [
+    'viat._vault.resolver',
+    'viat._vault.config',
+    'viat._config.loader',
+    'viat.protocols',
+]
+
 from viat._config.loader import ConfigLoader
 from viat._vault.config import ViatVaultStaticConfig
 from viat._vault.resolver import ViatPathResolver

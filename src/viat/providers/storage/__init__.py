@@ -21,7 +21,6 @@ from .toml import (
     TomlAttributeStorageConnection,
 )
 
-
 __all__ = [
     'JsonAttributeMutator',
     'JsonAttributeReader',

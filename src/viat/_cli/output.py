@@ -1,3 +1,5 @@
+__lazy_modules__ = ['collections.abc', 'pathlib', 'viat.support.json']
+
 import contextlib
 import json
 import pathlib

@@ -1,5 +1,6 @@
-import pathlib
+__lazy_modules__ = ['collections.abc', 'pathlib', 'viat.support.json']
 
+import pathlib
 
 VIAT_SUBDIR = '.viat'
 """The name of the default viat subdirectory."""

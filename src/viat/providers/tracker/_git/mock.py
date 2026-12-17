@@ -1,3 +1,8 @@
+__lazy_modules__ = [
+    'viat._vault.resolver',
+    'viat.providers.tracker._git.config',
+]
+
 from viat._vault.resolver import ViatPathResolver
 from viat.exceptions import ViatIntegrityError
 from viat.protocols import ViatFileTracker

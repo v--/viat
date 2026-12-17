@@ -1,3 +1,5 @@
+__lazy_modules__ = ['viat._vault.config', 'viat._vault.resolver']
+
 import pathlib
 
 from viat import ViatFileTracker

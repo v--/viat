@@ -1,3 +1,11 @@
+__lazy_modules__ = [
+    'collections.abc',
+    'pathlib',
+    'viat._vault.resolver',
+    'viat.providers.storage._toml.config',
+    'viat.support.json',
+]
+
 import pathlib
 from collections.abc import Callable, MutableMapping
 from typing import override

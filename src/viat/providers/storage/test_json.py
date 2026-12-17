@@ -1,3 +1,5 @@
+__lazy_modules__ = ['pathlib']
+
 import json
 import pathlib
 from textwrap import dedent

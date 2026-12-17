@@ -1,9 +1,13 @@
+from __future__ import annotations
+
+__lazy_modules__ = ['viat.protocols']
+
 import os
 import pathlib
 
 from viat._config import ConfigLoader, load_storage_from_config, load_tracker_from_config
 from viat.exceptions import ViatVaultError
-from viat.protocols import ViatAttributeStorage, ViatFileTracker
+from viat.protocols import ViatAttributeStorage, ViatFileTracker  # ruff: ignore[typing-only-first-party-import]
 
 from .config import ViatVaultStaticConfig
 from .resolver import VIAT_SUBDIR, ViatPathResolver
@@ -37,7 +41,7 @@ class ViatVault:
     """The vault's storage."""
 
     @staticmethod
-    def initialize(root: pathlib.Path, static_config: ViatVaultStaticConfig | None = None) -> 'ViatVault':
+    def initialize(root: pathlib.Path, static_config: ViatVaultStaticConfig | None = None) -> ViatVault:
         """Initialize a new vault.
 
         Args:

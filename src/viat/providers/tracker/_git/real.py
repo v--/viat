@@ -1,5 +1,12 @@
 """Tools for tracking which files are known to viat."""
 
+__lazy_modules__ = [
+    'collections.abc',
+    'pathlib',
+    'viat._vault.resolver',
+    'viat.providers.tracker._git.config',
+]
+
 import pathlib
 from collections.abc import Iterable
 from typing import TYPE_CHECKING, override

@@ -1,5 +1,7 @@
 """The glob [`ViatFileTracker`][viat.protocols.ViatFileTracker] provider."""
 
+__lazy_modules__ = ['collections.abc', 'viat._vault.resolver']
+
 import pathlib
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field

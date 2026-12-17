@@ -8,7 +8,6 @@ from ._toml import (
     TomlAttributeStorageConnection,
 )
 
-
 __all__ = [
     'TomlAttributeMutator',
     'TomlAttributeReader',

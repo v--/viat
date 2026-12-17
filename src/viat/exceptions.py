@@ -2,6 +2,8 @@
 
 """Exceptions (errors and warnings) common to all modules."""
 
+__lazy_modules__ = ['collections.abc', 'pathlib']
+
 import contextlib
 import pathlib
 import warnings

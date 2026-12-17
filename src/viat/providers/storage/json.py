@@ -8,7 +8,6 @@ from ._json import (
     JsonAttributeStorageConnection,
 )
 
-
 __all__ = [
     'JsonAttributeMutator',
     'JsonAttributeReader',

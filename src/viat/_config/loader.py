@@ -1,5 +1,9 @@
+from __future__ import annotations
+
+__lazy_modules__ = ['pathlib']
+
 import json
-import pathlib
+import pathlib  # ruff: ignore[typing-only-standard-library-import]
 from typing import overload
 
 import tomlkit
@@ -12,7 +16,7 @@ class ConfigLoader:
     payload: JsonObjectT
 
     @staticmethod
-    def try_load_toml_file(file_path: pathlib.Path) -> 'ConfigLoader | None':
+    def try_load_toml_file(file_path: pathlib.Path) -> ConfigLoader | None:
         try:
             with file_path.open(encoding='utf-8') as file:
                 contents = tomlkit.load(file)
@@ -26,7 +30,7 @@ class ConfigLoader:
         return ConfigLoader(contents)
 
     @staticmethod
-    def try_load_json_file(file_path: pathlib.Path) -> 'ConfigLoader | None':
+    def try_load_json_file(file_path: pathlib.Path) -> ConfigLoader | None:
         try:
             with file_path.open(encoding='utf-8') as file:
                 contents = json.load(file)

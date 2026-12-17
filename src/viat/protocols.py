@@ -1,4 +1,7 @@
 """Protocols upon which viat is built."""
+
+__lazy_modules__ = ['pathlib']
+
 import pathlib
 from collections.abc import Iterable, Mapping, MutableMapping
 from contextlib import AbstractContextManager

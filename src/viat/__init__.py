@@ -20,7 +20,6 @@ from .protocols import (
 )
 from .vault import ViatVault, ViatVaultStaticConfig, autoload_vault, locate_existing_vault_root
 
-
 __all__ = [
     'ViatAttributeMutator',
     'ViatAttributeReader',

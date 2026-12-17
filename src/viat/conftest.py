@@ -1,3 +1,5 @@
+__lazy_modules__ = ['collections.abc']
+
 import pathlib
 import shutil
 import tempfile

@@ -2,5 +2,4 @@
 
 from .cli import viat
 
-
 viat()

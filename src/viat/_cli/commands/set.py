@@ -1,18 +1,16 @@
+__lazy_modules__ = ['viat.support.json']
+
 import json
 import pathlib
-from typing import TYPE_CHECKING
 
 import click
 
 from viat._cli.output import print_json_value
 from viat.exceptions import ViatCliError
+from viat.support.json import JsonT  # ruff: ignore[typing-only-first-party-import]
 from viat.vault import autoload_vault
 
 from .group import viat
-
-
-if TYPE_CHECKING:
-    from viat.support.json import JsonT
 
 
 @viat.command('set')

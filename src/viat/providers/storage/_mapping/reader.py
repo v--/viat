@@ -1,3 +1,5 @@
+__lazy_modules__ = ['pathlib']
+
 import pathlib
 from collections.abc import Iterator, Mapping
 

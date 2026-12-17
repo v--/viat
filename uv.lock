@@ -887,8 +887,8 @@ wheels = [
 
 [[package]]
 name = "ruff-config-ivasilev"
-version = "0.17.post2"
-source = { git = "https://github.com/v--/ruff-config-ivasilev.git?rev=v0.17.post2#d158fe37455ddc4890b4dafa2de842ca59ec590f" }
+version = "0.17.post3"
+source = { git = "https://github.com/v--/ruff-config-ivasilev.git?rev=v0.17.post3#1aad43f67fcd2262ec9a4d4c9d39263af93f60e9" }
 
 [[package]]
 name = "rumdl"
@@ -1164,7 +1164,7 @@ dev = [
     { name = "poethepoet", specifier = ">=0.45" },
     { name = "pytest", specifier = ">=9.0.3" },
     { name = "ruff", specifier = ">=0.17.7" },
-    { name = "ruff-config-ivasilev", git = "https://github.com/v--/ruff-config-ivasilev.git?rev=v0.17.post2" },
+    { name = "ruff-config-ivasilev", git = "https://github.com/v--/ruff-config-ivasilev.git?rev=v0.17.post3" },
     { name = "rumdl", specifier = ">=0.4.2" },
     { name = "tox", specifier = ">=4.68.3" },
     { name = "tox-uv", specifier = ">=1.37.7" },
@@ -1181,7 +1181,7 @@ docs = [
 docs-lint = [{ name = "rumdl", specifier = ">=0.4.2" }]
 lint = [
     { name = "ruff", specifier = ">=0.17.7" },
-    { name = "ruff-config-ivasilev", git = "https://github.com/v--/ruff-config-ivasilev.git?rev=v0.17.post2" },
+    { name = "ruff-config-ivasilev", git = "https://github.com/v--/ruff-config-ivasilev.git?rev=v0.17.post3" },
 ]
 man = [{ name = "click-man", specifier = ">=0.5.1" }]
 test = [

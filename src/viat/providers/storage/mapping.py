@@ -7,7 +7,6 @@ from ._mapping import (
     MappingAttributeStorageConnection,
 )
 
-
 __all__ = [
     'MappingAttributeMutator',
     'MappingAttributeReader',

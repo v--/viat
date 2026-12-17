@@ -1,21 +1,17 @@
 # /// script
-# requires-python = ">=3.14"
+# requires-python = ">=3.15"
 # dependencies = [
 #     "viat (>=0.10.3)",
 #     "notebook[bibtools] @ https://github.com/v--/notebook.git",
 # ]
 # ///
 
-from typing import TYPE_CHECKING
+lazy import pathlib
+lazy from collections.abc import Iterable
 
 from notebook.commands.bibtools.file import read_entries
 
 from viat import ViatAttributeStorageConnection, autoload_vault
-
-
-if TYPE_CHECKING:
-    import pathlib
-    from collections.abc import Iterable
 
 
 def iter_stored_refs(conn: ViatAttributeStorageConnection) -> Iterable[tuple[str, pathlib.Path]]:

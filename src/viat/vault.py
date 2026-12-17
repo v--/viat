@@ -10,7 +10,6 @@ from ._vault import (
     resolve_enforced_vault_path,
 )
 
-
 __all__ = [
     'VIAT_SUBDIR',
     'ViatPathResolver',

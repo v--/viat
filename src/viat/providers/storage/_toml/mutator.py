@@ -1,3 +1,5 @@
+__lazy_modules__ = ['viat.support.json']
+
 from viat.exceptions import ViatTypeError
 from viat.providers.storage._mapping import MappingAttributeMutator
 from viat.support.json import JsonT
