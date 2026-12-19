@@ -109,23 +109,19 @@ data = { data = "dist/data" }
 
 # tox
 [tool.tox]
-env_list = ["lint", "typing", "docs-lint", "3.12", "3.13", "3.14t", "3.15t", "3.16t"]
+env_list = ["static-analysis", "3.12", "3.13", "3.14t", "3.15t", "3.16t"]
 
 [tool.tox.env_run_base]
 dependency_groups = ["test"]
 commands = [["pytest"]]
 
-[tool.tox.env.lint]
-dependency_groups = ["lint"]
-commands = [["ruff", "check"]]
-
-[tool.tox.env.typing]
-dependency_groups = ["typing"]
-commands = [["mypy", "--package", "viat"]]
-
-[tool.tox.env.docs-lint]
-dependency_groups = ["docs-lint"]
-commands = [["rumdl", "check"]]
+[tool.tox.env.static-analysis]
+dependency_groups = ["lint", "typing", "docs-lint"]
+commands = [
+  ["ruff", "check"],
+  ["mypy", "--package", "viat"],
+  ["rumdl", "check"],
+]
 
 # ruff
 [tool.ruff]
