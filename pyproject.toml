@@ -70,7 +70,7 @@ man = [
 ]
 
 docs-lint = [
-  "rumdl (>=0.4.2)",
+  "rumdl (>=0.4.3)",
 ]
 
 docs = [

@@ -1,7 +1,9 @@
 [global]
-# TODO: Use ignore-patterns with existing-relative-links once that is released
-disable = ["line-length", "existing-relative-links"]
+disable = ["line-length"]
 include = [
    "docs/*.md",
    "README.md"
 ]
+
+[existing-relative-links]
+ignore-patterns = ["reference/viat"]
